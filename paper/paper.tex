@@ -1,0 +1,468 @@
+% Compile with tectonic paper.tex. Put this paper in paper/ and the
+% optional arithmetic checker verify_profile.py in the repository root.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm,booktabs,xcolor,fancyhdr}
+\definecolor{navy}{HTML}{1E3651}
+\definecolor{teal}{HTML}{006660}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={The sharp doubling constant for interval comparisons with Stanley lifts},
+ pdfauthor={Javi Lopez},
+ pdfsubject={Sharpness of Donahue's 160/137 comparison bound},
+ pdfkeywords={arithmetic progressions, doubling, subadditivity, Stanley products}}
+\newcommand{\running}{The sharp doubling constant for interval comparisons}
+\newcommand{\credit}{Javi Lopez with OpenAI Codex (Astra)}
+\newcommand{\license}{\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\repo}{\href{https://github.com/Javilop/erdos-142-sharp-comparison}{\texttt{Javilop/erdos-142-sharp-comparison}}}
+\makeatletter
+\newcommand{\checker}{\hyper@linkurl{\texttt{../verify\_profile.py}}{https://github.com/Javilop/erdos-142-sharp-comparison/blob/main/verify_profile.py}}
+\makeatother
+\newcommand{\footers}{%
+ \fancyfoot[L]{\footnotesize\color{navy}\credit\quad$\cdot$\quad\license}%
+ \fancyfoot[R]{\small\thepage}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{navy}\running}
+\fancyhead[R]{\small\color{navy}Javi Lopez}
+\footers
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\footers}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\W}{\mathcal W}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace\ignorespaces}
+\setlength{\emergencystretch}{2em}
+\binoppenalty=10000 \relpenalty=10000
+\linespread{1.04}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries\color{navy}The sharp doubling constant for interval\\[3pt]
+comparisons with Stanley lifts\par}
+\vspace{7pt}
+Javi Lopez \quad $\cdot$ \quad 28 December 2026
+\end{center}
+
+\begin{abstract}
+Alexander Stephen Donahue proved a doubling factor of $160/137$
+for progression-free intervals. We show that this factor is best
+possible for the comparison inequalities used in that proof, even
+with every Stanley product lift, integer values, unit initial value
+and increments in $\{0,1\}$. An explicit piecewise linear function
+attains the factor for real arguments. We give a separate rounding
+argument for integer intervals, where saving one position in the
+separation rule changes the answer at small scales. The sharpness
+result concerns comparison functions. It does not establish optimality for the
+interval maximum itself.
+\end{abstract}
+
+\section{Two separation rules}
+
+Let $\N=\{0,1,\ldots\}$ and let $r_3(a)$ be the largest size of a
+subset of $\{0,\ldots,a-1\}$ with no nonconstant three-term arithmetic
+progression. We study nondecreasing subadditive $f\colon\N\to\N$
+with $f(0)=0$, $f(1)>0$ and all the Stanley lifts
+\begin{equation}\label{lifts}
+ r_3(a)f(x)\le f((2a-1)x)\le f(2ax)
+ \qquad(a\ge1,\ x\ge0).
+\end{equation}
+Here $a$ and $d$ are positive integers. Define $\W$ by
+adding the separation rule of Donahue's periodic obstruction~\cite{period}
+\begin{equation}\label{weak}
+ f(x)+f(y)\le f(2x+y) \qquad(0\le y\le x).
+\end{equation}
+Define $\A$ by requiring instead $f(1)=1$ and the stronger rule
+from his interval proof~\cite{growth}
+\begin{equation}\label{strong}
+ f(x)+f(y)\le f(2x+y-1)\qquad(0\le y\le x,\ x\ge1).
+\end{equation}
+Rule \eqref{weak} forces $f(0)=0$ and $f(1)>0$ excludes only the zero
+function. Thus $\W$ is precisely the nonzero class of~\cite{period}.
+We have $\A\subseteq\W$, and functions in $\A$ have increments in
+$\{0,1\}$ by subadditivity. Both rules apply to $r_3$, as recalled
+below. Write $D_f(d)=f(2d)/f(d)$.
+
+\begin{theorem}\label{main}
+Let $c=160/137$. For the stronger rule we have
+\[
+ \inf_{f\in\A}D_f(d)\ge c\quad(d\ge1),\qquad
+ \inf_{f\in\A}D_f(d)=c+O(1/d)\quad(d\to\infty).
+\]
+In particular $\inf_{d\ge1,\,f\in\A}D_f(d)=c$.
+For the weaker rule there exists, at every prescribed $d$, a function
+$F_d\in\W$ with $D_{F_d}(d)=c$. Moreover
+\[
+ \inf_{f\in\W}D_f(1)=1,\qquad
+ \inf_{f\in\W}D_f(d)=c\quad(54\mid d),\qquad
+ \lim_{d\to\infty}\inf_{f\in\W}D_f(d)=c .
+\]
+On the real half-line, let $f$ range over nondecreasing subadditive
+functions to $\R_{\ge0}$, positive away from zero, satisfying
+\eqref{weak} and \eqref{lifts} for real arguments and integer $a\ge1$.
+Then $\min_f D_f(d)=c$ at every real scale $d>0$.
+\end{theorem}
+
+The scale is fixed before the function is chosen. We prove the lower
+bounds in Section~2 and give the profile in Section~3. Sections~4
+and~5 verify its properties, and Section~6 treats integer rounding.
+
+\newpage
+\section{Donahue's lower bound and the role of rounding}
+
+Donahue~\cite{growth} proved $137r_3(2d)\ge160r_3(d)$ by a
+54-part comparison. His periodic construction~\cite{period}, following
+the mesh example~\cite{mesh}, attained $104/89$ under \eqref{weak}
+and all lifts. Our contribution is a matching profile at $160/137$
+and a way to retain sharpness under \eqref{strong} and $f(1)=1$.
+We first recall his lower bound, regrouping its certificate to
+make the hypotheses explicit.
+
+\topic{Why the rules hold}
+Restricting to adjacent blocks gives subadditivity for $r_3$.
+For \eqref{strong}, put free sets of lengths $x,y$ at offsets $0,2x-1$.
+A crossing progression would have step at least $x$, but two consecutive
+terms would be in a block of length at most $x$. For \eqref{lifts},
+put copies of a free set of length $x>0$ at offsets $2xi$ indexed by
+free labels $i$ in an interval of length $a$. The internal offsets
+contribute at most $2(x-1)$ in absolute value to a second difference,
+so the labels must form a progression and hence coincide.
+
+\topic{The 54-part comparison}
+For $f\in\A$, put $m_i=\lfloor(id+27)/54\rfloor$ and $U_i=f(m_i)$.
+The errors $m_i-id/54$ lie in $(-1/2,1/2]$. Thus
+$m_i+m_{54-i}\ge d$ for $0\le i\le54$ and
+$2m_i+m_j\le m_{2i+j}+1$. By monotonicity and \eqref{strong},
+\begin{equation}\label{mesh}
+ U_{54}\le U_i+U_{54-i},\qquad
+ U_i+U_j\le U_{2i+j}\quad(i\ge j).
+\end{equation}
+The first comparison uses subadditivity. If $m_i=0$ the second is immediate. The same inequalities
+hold for $f\in\W$ when $54\mid d$, using the exact mesh $m_i=id/54$.
+They also hold on the exact mesh for nondecreasing subadditive
+functions on $\R_{\ge0}$ satisfying \eqref{weak} for real arguments.
+
+Set $R=U_{108}$, $A=U_{54}$ and $\delta=R-A$.
+Since $54-j\ge2j$ for $1\le j\le18$, \eqref{mesh} gives
+\[
+ U_{2j}\le R-U_{54-j}\le U_j+\delta .
+\]
+Tripling gives $2U_{12}\le U_{36}\le R/2$, so
+$U_{30}\ge A-U_{24}\ge 3R/4-2\delta$. Now
+$R\ge U_{39}+U_{30}\ge2U_{13}+U_{30}$ gives $U_{13}\le R/8+\delta$.
+Hence $A\le U_{26}+U_{28}\le U_{13}+U_{14}+2\delta$ gives
+$U_{14}\ge7R/8-4\delta$. For $j=10,11,12$ use
+\[
+ R\ge U_{27+j}+U_{54-2j}\ge U_{14}+U_{j-1}+A-U_{2j}.
+\]
+The first inequality uses $2(27+j)+(54-2j)=108$, and the second uses
+$27+j=2\cdot14+(j-1)$. It follows that $U_{14}\le U_j-U_{j-1}+2\delta$.
+Sum over the three values of $j$. Since
+$A\le U_{36}+U_{18}\le R/2+U_9+\delta$, we obtain
+\[
+ 3(7R/8-4\delta)\le3U_{14}\le U_{12}-U_9+6\delta
+ \le 8\delta-R/4 .
+\]
+Thus $160\delta\ge23R$, which is $137R\ge160A$.
+
+\topic{The weak rule}
+The function $f(n)=\lceil n/2\rceil$ belongs to $\W$ and has
+$D_f(1)=1$. Indeed $f(2x+y)=x+f(y)$ and
+$f((2a-1)x)\ge a f(x)$ by parity, with $r_3(a)\le a$. For $d\ge54$ take
+$d'=54\lfloor d/54\rfloor$ and $j=\lfloor\log_3(d/53)\rfloor$.
+For any $f\in\W$, tripling gives $f(53)\le 2^{-j}f(d)$. Since
+$d-d'\le53$, subadditivity now yields
+$f(2d)\ge c f(d')\ge c(1-2^{-j})f(d)$.
+
+\newpage
+\section{The profile and subadditivity}
+
+Define $H$ by straight lines between the following knots on $[0,162]$.
+Only the left half is tabulated. Reflect by $H(162-t)=137-H(t)$,
+using a single straight line from $80$ to $82$.
+\begin{center}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}c*{14}{r}@{}}
+\toprule
+$t$ & 0&1&3&27&36&39&40&41&42&45&54&72&78&80\\
+$2H(t)$ &0&4&10&68&80&86&89&93&96&102&114&126&132&135\\
+\bottomrule
+\end{tabular}
+\end{center}
+Continue linearly to $(324,160)$ and put $H(t+324)=H(t)+160$
+for $t\ge0$. This is Donahue's linear plus periodic construction
+with a different knot sequence. The profile was found by linear
+programming. We give a direct proof from the table.
+
+All slopes lie in $[p,2]$, where $p=23/162$ is the final slope.
+Comparing at the knots gives
+\begin{equation}\label{caps}
+ \frac{40}{81}t\le H(t)\le 2t,\qquad
+ H(t)\ge\frac23 t\ (0\le t\le162),\qquad
+ H(t)\le\frac74 t\ (t\ge2).
+\end{equation}
+For the last bound include $H(2)=7/2$. Translation by a period
+preserves the global bounds since $160/324=40/81$.
+
+\topic{A useful difference}
+Put $g(t)=H(t)-2t/3$. Let $K$ be constant outside $[0,9]$ on
+each side, with linear interpolation between the knots
+\[
+ (0,0),\quad (3,1),\quad (4,11/6),\quad (5,19/6),\quad
+ (6,4),\quad (9,5).
+\]
+On $[0,36]$ the function $g$ is concave and nondecreasing.
+We have $g(t)=16+K(t-36)$ on $[27,54]$, and $g(t)\le21$ on
+$[0,108]$. For any real $u$ and $0\le s\le9$,
+\begin{equation}\label{window}
+ K(u+s)-K(u)\le K((9+s)/2)-K((9-s)/2)\le g(s).
+\end{equation}
+Indeed the slopes of $K$ increase towards the centre and are
+symmetric. Integrating them over an interval of length $s$ gives
+the largest increment on the centred interval. The middle expression
+has successive slopes $4/3,5/6,1/3$ on the intervals cut by $1,3$.
+For $g$ these slopes are $4/3,5/6,13/24$. Both expressions vanish at zero.
+
+\topic{Proof of subadditivity}
+Reduce both arguments modulo $324$, since the added constants cancel.
+If $x\ge162$ and $x+y\le324$, then $H(x+y)-H(x)=py\le H(y)$.
+If $x\ge162$ and $x+y\ge324$, then
+\[
+ H(x+y)=160+H(y-(324-x))\le160+H(y)-p(324-x)=H(x)+H(y).
+\]
+By symmetry assume now $x,y\le162$. If $x+y\ge162$, use
+$H(y)\ge H(162-x)+p(x+y-162)$ and the reflection identity.
+
+It remains to show $H(x)+H(y)+H(z)\ge137$ for $x+y+z=162$.
+Order $x\le y\le z$. Then $x\le54$ and $x+y\le108$.
+It suffices to show $g(x)+g(y)\ge g(x+y)$.
+If $y\le27$, use concavity up to sum $36$. For a larger sum,
+decrease $x$ to $36-y$. Since $9\le y\le27$, concavity bounds
+$g(36-y)+g(y)$ below by its common endpoint value $g(9)+g(27)>21$.
+If $27\le y\le54$ and $x\ge9$, the same lower bound applies.
+For $27\le y\le54$ and $x\le9$, use \eqref{window}, since
+$g(x+y)\le16+K(x+y-36)$. Finally, for $y\ge54$ all slopes of
+$H$ on $[y,x+y]$ are at most one, and $H(x)\ge x$ for $x\le54$.
+
+\newpage
+\section{Separation on the real half-line}
+
+We prove $H(2x+y)\ge H(x)+H(y)$ for $0\le y\le x$. Write
+$x=324n+u$, $y=324m+v$, with $u,v\in[0,324)$. The difference is
+$160n+H(2u+v)-H(u)-H(v)$, nonnegative if $n\ge1$.
+For $162\le x<324$, use $H(2x+y)\ge160+H(y)$. We may take
+$x\le162$. Put $t=2x+y$. All linear bounds used below follow by
+checking the knots in the indicated intervals and the two endpoints.
+
+\topic{The range $t\le162$}
+Here $x\le81$ and $x+y\le2t/3$. For $x\le27$ we have $t\le81$.
+If $t\le11$, use $H(t)\ge4t/3\ge 2(x+y)$. Otherwise use
+\[
+ H(t)\ge\frac{29}{36}t+\frac{11}{4}\quad(11\le t\le81),
+ \qquad H(w)\le\frac{29}{24}w+\frac{11}{8}\quad(0\le w\le27).
+\]
+For $27\le x\le36$, the difference $H(2x+y)-H(y)$ is nonincreasing
+up to $y=27$, since the slopes of $H$ on $[54,108]$ are at most
+one and those on $[0,27]$ exceed one. Thus take $y\ge27$. Then
+\[
+ H(x)+H(y)=2(x+y)/3+32\le4t/9+32\le H(t)
+ \qquad(81\le t\le108).
+\]
+For $36\le x\le81$ we need $H(x)+g(y)\le4x/3+g(t)$.
+We have $g(t)\ge8$ on $[72,162]$ and
+\[
+ H(x)\le 4x/3-8\quad (36\le x\le81),\qquad
+ H(x)\le 4x/3-13\quad(54\le x\le81).
+\]
+Use the first bound if $y\le36$, since $g(y)\le16$.
+Use the second if $x\ge54$, since $g(y)\le21$.
+
+This leaves $36\le y\le x\le54$. Set $u=x-36$, $v=y-36$.
+On $108\le t\le162$, $g(t)\ge8+K(t-117)$.
+Substitution reduces the claim to
+\[
+ K(v)-K(v+2u-9)\le 2u/3-K(u).
+\]
+The right side is nonnegative for $0\le u\le18$.
+For $u\ge9/2$ the left side is nonpositive. Otherwise it is largest
+at $v=u$ by convexity of $K$ on $(-\infty,9/2]$, since the two arguments
+move together with fixed spacing. It suffices that
+$2K(u)-K(3u-9)\le2u/3$ on $[0,9/2]$. The endpoints and breakpoints
+are $0,3,4,13/3,9/2$, and substitution proves the inequality.
+
+\topic{The range $t\ge324$}
+Put $b=162-x$ and $e=162-y$. Then $b\le e$, $2b+e\le162$ and
+$b\le54$. Reflection and translation turn the claim into
+\[
+ H(2b+e)\le H(b)+H(e)+23 .
+\]
+By subadditivity it suffices that $H(2b)-H(b)\le23$.
+This difference is nondecreasing up to $b=27$ and constant from
+$27$ to $54$. Indeed $2H'(2b)\ge H'(b)$ up to $27$ wherever
+defined. For $27\le b\le54$ the knots of $H$ double to the knots in
+$[54,108]$ and the corresponding slopes halve.
+
+\topic{The range $162\le t\le324$}
+The difference $H(2x+y)-H(y)$ is nonincreasing in $y$ on this range
+since $p$ is the least slope of $H$. Take the largest admissible
+$y=\min(x,324-2x)$. The boundary $t=324$ is settled. For $y=x$
+we have $54\le x\le108$. Here $H(3x)-2H(x)$ is decreasing since
+$3p<2/3$ and the slopes of $H$ on $[54,108]$ are at least $1/3$.
+Its value at $108$ is zero.
+
+\newpage
+\section{All Stanley lifts}
+
+We prove $H(qt)\ge bH(t)$ for $t\ge0$, $q=2a-1$ and $b=r_3(a)$.
+Following Donahue~\cite{period}, we use a bound at length $18$ to
+control the tail. Here is a short verification of all small bounds
+needed. The entries are upper bounds $u_s$ for $r_3(s)$.
+\begin{center}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}c*{19}{r}@{}}
+\toprule
+$s$&0&1&2&3&4&5&6&7&8&9&10&11&12&13&14&15&16&17&18\\
+$u_s$&0&1&2&2&3&4&4&4&4&5&5&6&6&7&8&8&8&8&8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\topic{A nine-point calculation}
+Write strings of digits for subsets of $[0,8]$. The free sets of
+size five are precisely
+\begin{equation}\label{four}
+ 01378,\qquad 02378,\qquad 01568,\qquad 01578.
+\end{equation}
+Indeed, by reflection take the median $m\le4$. The first three
+elements $i<j<m$ cannot form a progression. From the possible last
+two elements delete $2j-i,2m-i,2m-j$. For a surviving pair $c<d$,
+exclude it if $2c-d\in\{i,j,m\}$. This gives the entire calculation
+before reflection.
+\begin{center}
+\begin{tabular}{@{}l*{6}{c}@{}}
+\toprule
+First three &013&023&014&034&124&134\\
+Available digits &478&578&56&7&58&68\\
+Surviving pair &78&78&--&--&--&--\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every set in \eqref{four} contains both endpoints. Hence length
+eight allows at most four, and length nine at most five. At length
+ten, six elements would require five in $[0,8]$ and also $9$,
+impossible since each set contains $7,8$ or $1,5$.
+At length twelve, seven elements would force five in each of
+$[0,8]$ and $[3,11]$, since a triple of consecutive positions holds
+at most two. The latter five contain $3,11$, so the former five
+contain $3$ and hence $7$, giving a progression.
+
+At length eighteen, nine elements would force five in one half.
+By reflection put them in the first half. For each of \eqref{four}
+in order, deleting $2j-i$ for all pairs $i<j$ among those five
+leaves in the second half only
+\[
+ \{10,12,17\},\quad \{10,15,17\},\quad \{13,14,17\},\quad \{12,17\}.
+\]
+Thus at most eight elements are possible. The remaining entries
+follow by monotonicity and subadditivity.
+
+\topic{Application to the profile}
+For $a\le18$ use the pairs
+\[
+ (q,b)=(1,1),(3,2),(7,3),(9,4),(17,5),(21,6),(25,7),(27,8)
+\]
+and monotonicity. Each pair after the first follows by separation
+from earlier ones.
+The successive first coordinates are $3\cdot1,2\cdot3+1,3\cdot3,
+2\cdot7+3,3\cdot7,2\cdot9+7,3\cdot9$.
+
+For $19\le a\le35$, the table gives $b\le8+u_{a-18}\le4q/15$.
+If $t\le2$, then $qt\le138$ so $H(qt)\ge2qt/3\ge 2bt$.
+For $t\ge2$ use $H(qt)\ge40qt/81\ge7bt/4$ and \eqref{caps}.
+Finally, write $a=18j+s$ with $j\ge2$ and $0\le s<18$. We have
+\[
+ 81b\le81(8j+u_s)\le20(36j+2s-1)=20q.
+\]
+The second inequality holds at $j=2$ by the table and its slack
+increases by $72$ per step. Hence $H(qt)\ge40qt/81\ge2bt$.
+
+\newpage
+\section{Integer profiles at a prescribed scale}
+
+\topic{Exact attainment for the weak rule}
+The real profile has $H(324)/H(162)=160/137$. Rescaling the argument
+gives the same ratio at any positive real scale. The exact mesh in
+Section~2 proves optimality among nondecreasing subadditive
+profiles positive away from zero and satisfying \eqref{weak}, even with
+all lifts. For an integer $d\ge1$ put
+\[
+ F_d(n)=648d\,H(162n/d).
+\]
+Since $648H$ has integer slopes and integer values at its integer
+knots, $F_d$ takes integer values. It lies in $\W$ with
+$D_{F_d}(d)=160/137$. This completes the claims for $\W$.
+
+\topic{Normalization and the stronger rule}
+For $d\ge32400$ set $\lambda=162/d$, $\eps=200\lambda\le1$ and
+\[
+ B(t)=\frac{H(\lambda t)}{2\lambda},\qquad
+ G(t)=(1-\eps)B(t)+\eps t,\qquad
+ f_d(n)=\lceil G(n)\rceil .
+\]
+Both $B$ and $G$ are nondecreasing, subadditive and $1$-Lipschitz.
+They equal $t$ if $\lambda t\le1$. Taking ceilings preserves
+monotonicity and subadditivity, so $f_d(1)=1$ and $f_d$ has increments
+in $\{0,1\}$. In particular $f_d(n)\le n$.
+
+Take integers $x\ge1$ and $0\le y\le x$. If $3\lambda x\le1$,
+all arguments of \eqref{strong} lie in the initial linear interval
+and $2x+y-1\ge x+y$. Otherwise, by \eqref{weak} for $B$ and the
+Lipschitz bound for $G$,
+\[
+ G(2x+y-1)-G(x)-G(y)\ge\eps x-1>200/3-1>2 .
+\]
+This covers both ceilings on the left of \eqref{strong}.
+
+For the lifts use $q=2a-1$ and $b=r_3(a)$. If $a\ge36$,
+\eqref{caps} and Section~5 yield
+$f_d(qx)\ge20qx/81\ge bx\ge b f_d(x)$.
+For $2\le a\le35$, the lift is immediate if $\lambda qx\le1$.
+Otherwise, since $b\le a$ and $(q-b)/q\ge1/3$,
+\[
+ G(qx)-bG(x)\ge\eps(q-b)x>200(q-b)/q\ge200/3>b .
+\]
+This covers the error in rounding $G(x)$ up before multiplying by $b$.
+The case $a=1$ is trivial, so $f_d\in\A$. Finally,
+\[
+ f_d(d)=\left\lceil\frac{137d}{324}+18700\right\rceil,\qquad
+ f_d(2d)=\left\lceil\frac{160d}{324}+48800\right\rceil.
+\]
+Hence $D_{f_d}(d)=160/137+O(1/d)$. This and Section~2 prove Theorem~\ref{main}. The functions
+depend on $d$. We obtain no assertion about infinitely many scales
+for a single profile, or sharpness for $r_3$ itself. Erd\H{o}s
+Problem~\#142 remains outside the scope of this comparison result.
+
+\smallskip\noindent
+{\small\textbf{Reproducibility.} \repo\ includes an optional
+exact arithmetic check in \checker.}
+
+\begingroup\small
+\newcommand{\atlas}[2]{\href{https://github.com/0thernes/erdos-142-atlas/blob/9540d1b24d54ab0bb47d6d13d102f797f34a616c/lab/#1}{\emph{#2}}}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{2pt}
+\bibitem{growth} A.~S. Donahue,
+\atlas{interval_growth/paper.tex}{Uniform growth for progression-free intervals below the golden ratio},
+12 December 2026, \S3.
+\bibitem{mesh} A.~S. Donahue,
+\atlas{mesh_barrier/Barrier.tex}{A limitation of mesh comparisons for progression-free intervals},
+12 December 2026.
+\bibitem{period} A.~S. Donahue,
+\atlas{omni_sharp_doubling_104_89/paper/main.tex}{A periodic obstruction at $104/89$ for interval doubling with Stanley product lifts},
+revised 17 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
